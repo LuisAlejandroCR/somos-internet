@@ -73,7 +73,7 @@ async function get(path) {
   return res.json();
 }
 
-// ── Overview (thesis) ──────────────────────────────────────────────────────
+// Overview (thesis)
 // Each big number counts up from 0 on load instead of just appearing —
 // the numbers are the headline visual here, so they're the ones worth
 // animating for real, not just fading in.
@@ -106,7 +106,7 @@ function renderHypothesisPriority(backlog) {
   if (top) el("exec-top-ice").textContent = `${top.title} (ICE ${top.ice.toFixed(1)})`;
 }
 
-// ── ICE backlog — a chart, not a table ──────────────────────────────────
+// ICE backlog — a chart, not a table
 // The work order is visible at a glance: the longest bar goes first. The
 // score comes from the pipeline; this just scales it against the max.
 function renderIceBars(backlog) {
@@ -141,7 +141,7 @@ function renderFunnelTotals(funnel) {
   setM("waScheduled", last(funnel.whatsapp));
 }
 
-// ── Funnels ─────────────────────────────────────────────────────────────
+// Funnels
 // Each bar is scaled against the previous step: a short bar means "people
 // leave here," not "this step is small overall." The biggest leak is marked
 // with the semantic warning color (a warning, not an error — it's analytical
@@ -212,7 +212,7 @@ function renderWaFlow(steps) {
   el("wa-flow").innerHTML = chips;
 }
 
-// ── Capacity guardrail (dependency-free SVG) ──────────────────────────────
+// Capacity guardrail (dependency-free SVG)
 const SVG = (w, h, aria, body) =>
   `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
 
@@ -357,7 +357,6 @@ function renderCapacity(operations) {
   attachBarHover(el("backlog-chart").querySelector("svg"), el("backlog-chart").closest(".chart"), daily);
 }
 
-// ── Loading ─────────────────────────────────────────────────────────────────
 function showError(err) {
   const box = document.createElement("div");
   box.className = "error-box";

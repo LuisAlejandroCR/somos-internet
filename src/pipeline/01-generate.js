@@ -10,7 +10,6 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..", "..");
 const RAW_DIR = join(ROOT, "raw");
 
-// ─────────────────────────────────────────────────────────────────────────────
 // IMPORTANT — THIS DATA IS SYNTHETIC.
 //
 // Somos Internet does not publish funnel data, and none was ever accessed. The
@@ -25,7 +24,6 @@ const RAW_DIR = join(ROOT, "raw");
 //   - eligibility (portería/administración) being asked AFTER personal data
 //   - WhatsApp being the primary CTA, not just support
 //   - an operations install backlog as a real constraint
-// ─────────────────────────────────────────────────────────────────────────────
 
 export const SEED = 20260803; // interview date — arbitrary but fixed for reproducibility
 const DAYS = 90;
@@ -220,7 +218,7 @@ export function generateDataset({ seed = SEED, days = DAYS } = {}) {
 
       const isVariant = (expId) => variants[expId] === "variant";
 
-      // ── Path choice: WhatsApp vs web self-serve ──
+      // Path choice: WhatsApp vs web self-serve
       let waShare = 0.54;
       if (isVariant("EXP-03")) waShare += 0.17; // WhatsApp promoted to primary CTA
       if (device === "mobile") waShare += 0.06;
@@ -264,7 +262,7 @@ export function generateDataset({ seed = SEED, days = DAYS } = {}) {
           if (ok) {
             session.reached.push("identity");
 
-            // ── The country-selector step (EXP-01) ──
+            // The country-selector step (EXP-01)
             let phoneRate = WEB_BASE.phoneStep * DEVICE_FRICTION[device];
             if (isVariant("EXP-01")) phoneRate *= 1 + EXPERIMENTS[0].trueLift * 1.55;
             ok = rng.bool(clamp(phoneRate));
@@ -297,7 +295,7 @@ export function generateDataset({ seed = SEED, days = DAYS } = {}) {
           } else session.outcome = "abandoned_identity";
         }
       } else {
-        // ── WhatsApp conversational path ──
+        // WhatsApp conversational path
         const clamp = (p) => Math.min(0.98, Math.max(0.01, p));
         if (rng.bool(clamp(WA_BASE.openConversation * intent))) {
           session.reached.push("wa_open");
@@ -358,7 +356,7 @@ export function generateDataset({ seed = SEED, days = DAYS } = {}) {
     }
   }
 
-  // ── Operations: installs are capacity-bound, so a backlog forms ──
+  // Operations: installs are capacity-bound, so a backlog forms
   // This is the guardrail the whole demo hinges on: conversion can rise while
   // the customer experience gets worse, because installs are the real bottleneck.
   const totalCapacity = Object.values(CITIES).reduce((s, c) => s + c.installCapacity, 0);

@@ -23,7 +23,7 @@ import { writeCsv, readCsv } from "../src/lib/csv.js";
 import { computeFunnel, WEB_STEPS } from "../src/pipeline/02-funnel.js";
 import { analyzeExperiments } from "../src/pipeline/03-experiments.js";
 
-// ── stats: normal distribution ──
+// stats: normal distribution
 test("normalCdf matches known values", () => {
   assert.ok(Math.abs(normalCdf(0) - 0.5) < 1e-6);
   assert.ok(Math.abs(normalCdf(1.96) - 0.975) < 1e-3);
@@ -43,7 +43,7 @@ test("normalQuantile rejects out-of-range input", () => {
   assert.throws(() => normalQuantile(1), RangeError);
 });
 
-// ── stats: the z-test, against a hand-computed example ──
+// stats: the z-test, against a hand-computed example
 test("twoProportionTest reproduces a hand-computed z and p", () => {
   // control 100/1000 = 0.10, variant 130/1000 = 0.13
   // pooled p = 0.115 → SE = sqrt(0.115*0.885*0.002) ≈ 0.0142672
@@ -81,7 +81,7 @@ test("twoProportionTest rejects impossible inputs", () => {
   assert.throws(() => twoProportionTest({ controlConversions: -1, controlTotal: 10, variantConversions: 1, variantTotal: 10 }), RangeError);
 });
 
-// ── stats: sample size ──
+// stats: sample size
 test("sampleSizePerVariant grows as the effect shrinks", () => {
   const big = sampleSizePerVariant({ baselineRate: 0.1, mde: 0.2 });
   const small = sampleSizePerVariant({ baselineRate: 0.1, mde: 0.05 });
@@ -104,7 +104,7 @@ test("daysToSignificance splits traffic across variants", () => {
   assert.ok(faster.days <= r.days);
 });
 
-// ── stats: guardrails ──
+// stats: guardrails
 test("guardrailBreached only fires beyond the agreed tolerance", () => {
   // Cost metric (higher is worse): 10 → 10.4 is +4%, inside a 5% tolerance.
   assert.equal(guardrailBreached({ controlValue: 10, variantValue: 10.4, toleranceRelative: 0.05 }).breached, false);
@@ -117,7 +117,7 @@ test("guardrailBreached respects higherIsBetter direction", () => {
   assert.equal(guardrailBreached({ controlValue: 0.8, variantValue: 0.9, toleranceRelative: 0.05, higherIsBetter: true }).breached, false);
 });
 
-// ── stats: intervals and scoring ──
+// stats: intervals and scoring
 test("wilsonInterval stays inside [0,1] at extremes", () => {
   const zero = wilsonInterval({ conversions: 0, total: 30 });
   assert.ok(zero.low >= 0 && zero.high <= 1 && zero.high > 0);
@@ -131,7 +131,7 @@ test("iceScore averages and validates its inputs", () => {
   assert.throws(() => iceScore({ impact: 0, confidence: 5, ease: 5 }), RangeError);
 });
 
-// ── rng ──
+// rng
 test("makeRng is deterministic for a given seed", () => {
   const a = makeRng(42);
   const b = makeRng(42);
@@ -173,7 +173,7 @@ test("rng.weighted respects the declared proportions", () => {
   assert.ok(Math.abs(shareA - 0.75) < 0.02, `expected ~75% a, got ${(shareA * 100).toFixed(1)}%`);
 });
 
-// ── rate limiting ──
+// rate limiting
 test("rateLimiter allows a burst up to capacity, then blocks", () => {
   const rl = createRateLimiter({ capacity: 5, refillPerSecond: 1 });
   const now = 1_000_000;
@@ -237,7 +237,7 @@ test("clientKeyFrom prefers the header the edge controls", () => {
   assert.equal(clientKeyFrom({ "x-real-ip": "5.5.5.5" }), "5.5.5.5");
 });
 
-// ── csv ──
+// csv
 test("csv round-trips values that need quoting", () => {
   const dir = mkdtempSync(join(tmpdir(), "somos-csv-"));
   try {
@@ -250,7 +250,7 @@ test("csv round-trips values that need quoting", () => {
   }
 });
 
-// ── pipeline: funnel ──
+// pipeline: funnel
 test("computeFunnel is monotonic and counts drop-off correctly", () => {
   const sessions = [
     { path: "web", outcome: "scheduled", reached: WEB_STEPS, city: "medellin", source: "organic", estrato_group: "1-3", device: "mobile", eligible_building: true },
@@ -266,7 +266,7 @@ test("computeFunnel is monotonic and counts drop-off correctly", () => {
   assert.equal(f.totals.scheduled, 1);
 });
 
-// ── pipeline: experiment analysis ──
+// pipeline: experiment analysis
 test("analyzeExperiments kills a null result once it is powered", () => {
   // 6000 sessions per arm, identical true rate → must not be significant.
   const sessions = [];
@@ -322,7 +322,7 @@ test("analyzeExperiments blocks a win that breaks its guardrail", () => {
   assert.equal(result.decision, "no_lanzar_guardia");
 });
 
-// ── External facts: the rule is none may exist without a source ───────────
+// External facts: the rule is none may exist without a source
 // These numbers aren't produced by the pipeline (Somos funding rounds, Helium
 // traction, the observed signup form). They're served via /api/research, and
 // this test stops anyone from adding one "just for now" without saying where

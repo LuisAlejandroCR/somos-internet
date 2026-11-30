@@ -132,7 +132,6 @@ export function analyzeExperiments({ sessions, conversations, experiments }) {
     });
     const powered = control.total >= requiredPerVariant && variant.total >= requiredPerVariant;
 
-    // ── Guardrail ──
     let guardrail = null;
     if (exp.guardrailMetric === "wa_first_response_minutes") {
       const c = measureResponseTime(conversations, sessionsById, exp.id, "control");
@@ -166,7 +165,7 @@ export function analyzeExperiments({ sessions, conversations, experiments }) {
       }
     }
 
-    // ── Decision ──
+    // Decision
     // Order matters: a guardrail breach outranks a significant win. Shipping a
     // primary-metric win that broke a guardrail is exactly the failure mode the
     // Duolingo case in the knowledge base warns about.

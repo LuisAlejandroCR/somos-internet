@@ -1,6 +1,6 @@
 // pitch.js — deck navigation, autoplay timing, and data bindings for pitch.html.
 //
-// ── Deck navigation ──
+// Deck navigation
 const slides = [...document.querySelectorAll(".slide")];
 let idx = 0;
 const prevBtn = document.getElementById("prev");
@@ -17,7 +17,7 @@ function show(next) {
   if (idx === slides.length - 1) nextBtn.blur();
 }
 
-// ── Sync to the recorded narration (somos_audio.mp3) ──
+// Sync to the recorded narration (somos_audio.mp3)
 // Audio and slides start together (LEAD = 0). Slides are driven by the AUDIO
 // CLOCK (currentTime − LEAD), not a wall timer, so pause/resume never drifts
 // and a re-record only needs cue recalibration.
@@ -125,7 +125,7 @@ document.addEventListener("keydown", (e) => {
 document.addEventListener("click", (e) => { if (!e.target.closest("a") && !e.target.closest("button") && !e.target.closest("details")) manualShow(idx + 1); });
 show(0);
 
-// ── Every number comes from the API ──
+// Every number comes from the API
 // Not a single figure in the deck is hand-typed: if the pipeline changes, the
 // pitch changes with it. A number baked into the HTML is a number that will
 // eventually contradict the dashboard.
@@ -134,7 +134,7 @@ const pct = (v, d = 1) =>
 const num = (v) => (v == null ? "—" : v.toLocaleString("es-CO"));
 const set = (k, v) => document.querySelectorAll(`[data-m="${k}"]`).forEach((el) => (el.textContent = v));
 
-// ── Real animated graphics, not one-time fades ──
+// Real animated graphics, not one-time fades
 const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 // Counts a number up from 0 to its target, re-formatting every frame.
 function countUp(node, target, format, duration = 900) {
@@ -177,7 +177,7 @@ const fill = (id, html) => {
   if (el) el.innerHTML = html;
 };
 
-// ── Mini funnels (slide 2) ──
+// Mini funnels (slide 2)
 // Four bars per channel, each measured against the previous step. The
 // biggest leak is painted with the semantic warning color (analysis, not
 // an error state).
@@ -204,7 +204,7 @@ function miniFunnel(steps, keys) {
     .join("");
 }
 
-// ── Guardrail sparkline (slide 9) ──
+// Guardrail sparkline (slide 9)
 // Paths are painted with setAttribute("d", …): innerHTML would create text
 // content inside the path element instead of its drawing attribute.
 function renderSpark(daily) {
@@ -230,7 +230,7 @@ Promise.all([
   .then(([overview, funnel, experiments, backlog, operations, research]) => {
     const ops = overview.operations;
 
-    // ── Verified external facts (/api/research) ────────────────────────────
+    // Verified external facts (/api/research)
     // The pipeline doesn't produce these, but they aren't hand-typed either:
     // they come from the same API, with their source, and anything derived
     // from them is computed there (not here).
